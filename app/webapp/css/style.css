@@ -1,0 +1,7 @@
+body {
+    overflow-y: hidden;
+}
+
+.sapBlueText {
+    color: var(--sapTab_IconColor) !important;
+}

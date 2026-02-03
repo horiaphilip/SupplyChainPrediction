@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="css/style.css" />
+	<link rel="stylesheet" href="css/dashboard.style.css" />
+	<link rel="stylesheet" href="css/App.style.css" />
+	<title>Supply chain prediction</title>
+    <script>
+    if (location.port === "4004") {
+        location.replace("http://localhost:8080/index.html");
+    }
+    </script>
+	<script id="sap-ui-bootstrap"
+		src="resources/sap-ui-core.js"
+		data-sap-ui-libs="sap.m"
+		data-sap-ui-compat-version="edge"
+		data-sap-ui-async="true"
+		data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
+		data-sap-ui-resource-roots='{
+			"ui5.scp": "./"
+		}'
+        data-sap-ui-xx-componentPreload="off">
+	</script>
+</head>
+<body class="sapUiBody" id="content">
+	<div data-sap-ui-component
+		data-name="ui5.scp"
+		data-id="container"
+		data-settings='{"id": "ui5.scp"}'>
+	
+	</div>
+</body>
+</html>

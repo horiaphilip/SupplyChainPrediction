@@ -1,0 +1,38 @@
+# CAP student-practice-2025-unibuc
+_out
+*.db
+*.sqlite
+connection.properties
+default-*.json
+.cdsrc-private.json
+gen/
+node_modules/
+target/
+
+# Web IDE, App Studio
+.che/
+.gen/
+
+# MTA
+*_mta_build_tmp
+*.mtar
+mta_archives/
+
+# Other
+.DS_Store
+*.orig
+*.log
+
+*.iml
+*.flattened-pom.xml
+
+# IDEs
+.vscode
+.idea
+.venv
+__pycache__/
+
+# @cap-js/cds-typer
+@cds-models
+db/student-practice-2025-unibuc.sqlite-shm
+db/student-practice-2025-unibuc.sqlite-wal

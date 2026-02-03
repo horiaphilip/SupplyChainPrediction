@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="ui5.scp.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:unified="sap.ui.unified">
+
+    <App id="app">
+        <Page>
+            <customHeader>
+                <Bar>
+                    <contentLeft>
+                        <HBox class="sapUiSmallMarginBegin sapUiSmallMarginTop">
+                            <Image src="resources/logo_sap.svg" width="64px" />
+                            <Text
+                                text="Supply Chain Prediction"
+                                class="sapUiTinyMarginBegin sapMTitle sapBlueText" />
+                        </HBox>
+                    </contentLeft>
+                    <contentRight>
+                        <Button
+                            icon="sap-icon://sys-help"
+                            type="Transparent"
+                            tooltip="Help"
+                            press=".onHelpPress" />
+                    </contentRight>
+                </Bar>
+            </customHeader>
+
+            <IconTabBar id="navbar">
+                <items>
+                    <IconTabFilter text="Dashboard" key="dashboard">
+                        <mvc:XMLView viewName="ui5.scp.view.Dashboard"/>
+                    </IconTabFilter>
+
+                    <IconTabFilter text="Data Upload" key="dataUpload" tooltip="Import your CSV files">
+                        <mvc:XMLView viewName="ui5.scp.view.DataUpload"/>
+                    </IconTabFilter>
+
+                    <IconTabFilter text="Forecast &amp; Recommendations" key="forecast">
+                        <!-- view pentru tab-ul forecast and recommendations -->
+                        <mvc:XMLView viewName="ui5.scp.view.Recommendations" />
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </Page>
+    </App>
+
+</mvc:View>

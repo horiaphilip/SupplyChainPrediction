@@ -1,0 +1,11 @@
+{
+  "name": "ui5.scp",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ui5 serve -o index.html"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.37",
+    "ui5-middleware-simpleproxy": "^3.6.0"
+  }
+}

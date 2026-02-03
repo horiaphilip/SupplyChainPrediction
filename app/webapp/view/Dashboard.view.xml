@@ -1,0 +1,132 @@
+<mvc:View
+    controllerName="ui5.scp.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form">
+
+    <VBox class="sapUiContentPadding">
+
+        <!-- Sectiune Model Overview -->
+        <Panel headerText="Model Overview" class="sapUiMediumMarginBottom">
+            <content>
+                <VBox backgroundDesign="Solid">
+
+                    <Title
+                        text="Model Details"
+                        class="sapUiTinyMarginBottom model-details-size" />
+
+                    <HBox renderType="Bare" wrap="Wrap">
+
+                        <!-- Last trained -->
+                        <VBox width="25%" class="sapUiSmallMarginBottom">
+                            <Label
+                                text="Last trained"
+                                design="Bold"
+                                class="sapUiTinyMarginBottom" />
+
+                            <Text
+                                text="{
+                                    path: 'overview>/lastTrained',
+                                    formatter: '.formatDateTime'
+                                }"
+                                class="sapUiSmallMarginBottom sapUiMediumFontSize sapBlueText"
+                                wrapping="false" />
+                        </VBox>
+
+                        <!-- Dataset -->
+                        <VBox width="25%" class="sapUiSmallMarginBottom">
+                            <Label text="Dataset" design="Standard" />
+                            <Text
+                                text="{overview>/dataset}"
+                                class="sapBlueText sapUiSmallMarginBottom" />
+                        </VBox>
+
+                        <!-- MAE -->
+                        <VBox width="25%" class="sapUiSmallMarginBottom">
+                            <Label text="Maximum Absolute Error (MAE)" />
+                            <ObjectNumber
+                                number="{overview>/mae}"
+                                state="Information"
+                                emphasized="true"
+                                class="sapUiSmallMarginBottom" />
+
+                            <Label text="MAE pct of mean" />
+                            <ObjectNumber
+                                number="{overview>/mae_pct_of_mean}"
+                                state="Information"
+                                emphasized="true" />
+                        </VBox>
+
+                        <!-- Accuracy -->
+                        <VBox width="25%" class="sapUiSmallMarginBottom">
+                            <Label text="Accuracy" />
+                            <ObjectNumber
+                                number="{overview>/accuracy}"
+                                state="Information"
+                                emphasized="true" />
+                        </VBox>
+
+                    </HBox>
+                </VBox>
+            </content>
+        </Panel>
+        <!-- End sectiune Model Overview -->
+
+        <!-- Sectiune Product Forecast Summary -->
+        <Table
+            id="forecastTable"
+            mode="none"
+            items="{summary>/rows}"
+            busy="{summary>/busy}"
+            sticky="ColumnHeaders,HeaderToolbar">
+
+            <headerToolbar>
+                <OverflowToolbar>
+                    <Title text="Product Forecast Summary" />
+                    <ToolbarSpacer/>
+                    <Button text="Refresh" type="Transparent" press=".onRefresh"/>
+                    <SearchField
+                        id="sfSearch"
+                        width="20rem"
+                        placeholder="Search"
+                        liveChange=".onLiveChange"
+                        search=".onSearch"/>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+                <Column width="10rem"><Text text="Id"/></Column>
+                <Column width="14rem"><Text text="Name"/></Column>
+                <Column width="14rem"><Text text="Category"/></Column>
+                <Column width="10rem"><Text text="Current Stock"/></Column>
+                <Column width="10rem"><Text text="Forecast 30 days"/></Column>
+                <Column width="10rem"><Text text="Delta"/></Column>
+                <Column width="10rem"><Text text="Should restock"/></Column>
+                <Column width="10rem"><Text text="Stock-out Risk"/></Column>
+            </columns>
+
+            <items>
+                <ColumnListItem vAlign="Middle">
+                    <cells>
+                        <Text text="{summary>product_id}"/>
+                        <Text text="{summary>name}"/>
+                        <Text text="{summary>category}"/>
+                        <ObjectNumber number="{summary>currentStock}"/>
+                        <ObjectNumber number="{summary>forecast30}"/>
+                        <ObjectNumber number="{summary>delta}"/>
+                        <ObjectNumber number="{summary>shouldRestock}"/>
+
+                        <ObjectStatus
+                            text="{summary>risk}"
+                            icon="sap-icon://alert"
+                            state="{path:'summary>risk', formatter: '.fmtRiskState'}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+
+        </Table>
+        <!-- End sectiune Product Forecast Summary -->
+
+    </VBox>
+</mvc:View>

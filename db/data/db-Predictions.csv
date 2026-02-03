@@ -1,0 +1,6 @@
+prediction_id,training_run_training_run_id,product_product_id,predicted_future_demand_30d,should_restock
+5001,1001,101,62.500,true
+5002,1001,102,140.250,false
+5003,1001,103,75.000,true
+5004,1002,104,210.000,false
+5005,1002,105,55.750,true

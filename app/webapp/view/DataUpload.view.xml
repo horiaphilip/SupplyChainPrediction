@@ -1,0 +1,74 @@
+<mvc:View
+    controllerName="ui5.scp.controller.DataUpload"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:unified="sap.ui.unified">
+
+    <VBox class="sapUiSmallMargin">
+
+        <Panel
+            headerText="Upload Sales Data"
+            expandable="false"
+            class="sapUiMediumMarginBottom">
+            <VBox class="sapUiSmallMargin">
+                <Text text="Upload a CSV file with historical sales data." class="sapUiTinyMarginBottom" />
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <core:Icon
+                        src="sap-icon://alert"
+                        color="Critical"
+                        class="sapUiTinyMarginEnd"
+                        tooltip="Important Information" />       
+                    <FormattedText
+                        htmlText="Mandatory format: &lt;code&gt;date, product_id, product_name, category, quantity_sold, final_stock, unit_price, promotion, sales_channel&lt;/code&gt;" 
+                    />
+                </HBox>
+                <FormattedText
+                    htmlText="&lt;em&gt;Example:&lt;br&gt;&lt;/em&gt;&lt;br&gt;dataset.csv&lt;br&gt;&lt;code&gt;date,product_id,product_name,category,quantity_sold,final_stock,unit_price,promotion,sales_channel&lt;br&gt;5/23/2020,PROD-019,Microfon Blue Yeti,Periferice,2,13,699,nu,online&lt;/code&gt;"
+                    class="sapUiTinyMarginTop sapUiSmallMarginBottom sapUiTinyMarginBegin" 
+                />
+
+
+
+                <HBox class="sapUiSmallMarginTop" alignItems="Center">
+                    <unified:FileUploader
+                        id="fileUploader"
+                        fileType="csv"
+                        placeholder="Choose CSV file..."
+                        width="300px"
+                        change=".onFileChange" />
+
+                    <Button
+                        text="Upload CSV"
+                        class="sapUiTinyMarginBegin"
+                        type="Emphasized"
+                        press=".onUploadPress" />
+                </HBox>
+
+                <Text
+                    id="uploadStatusText"
+                    text=""
+                    class="sapUiSmallMarginTop" />
+            </VBox>
+        </Panel>
+
+        <Panel
+            headerText="Train Model on New Data"
+            expandable="false">
+            <VBox class="sapUiSmallMargin">
+                <Text text="Once the AI pipeline is ready, this button will retrain the model using the uploaded CSV." />
+                <Button
+                    text="Train on new data"
+                    type="Emphasized"
+                    class="sapUiSmallMarginTop"
+                    press=".onTrainPress" />
+                <Text
+                    id="trainingStatusText"
+                    text=""
+                    class="sapUiSmallMarginTop" />
+            </VBox>
+        </Panel>
+
+    </VBox>
+
+</mvc:View>

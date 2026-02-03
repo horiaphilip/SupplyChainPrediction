@@ -1,0 +1,103 @@
+<mvc:View
+  controllerName="ui5.scp.controller.Recommendations"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:l="sap.ui.layout">
+
+  <VBox class="sapUiContentPadding">
+
+    <VBox class="sapUiSmallMarginBottom">
+      <Title text="Forecast &amp; Recommendations" level="H1"/>
+      <Text text="Product forecasts and restocking recommendations for the next 30 days, ordered by biggest shortage"/>
+    </VBox>
+
+    <OverflowToolbar class="sapUiSmallMarginBottom">
+      <ToolbarSpacer/>
+      <Button text="Refresh" type="Transparent" press=".onRefresh"/>
+      <SearchField
+        id="sfRecSearch"
+        width="20rem"
+        placeholder="Search"
+        liveChange=".onLiveChange"
+        search=".onSearch"/>
+    </OverflowToolbar>
+
+    <!-- Cards grid -->
+    <f:GridContainer
+      id="recGrid"
+      items="{rec>/rows}"
+      busy="{rec>/busy}"
+      width="100%"
+      containerQuery="true">
+
+      <f:layout>
+        <!-- Bigger columnSize => fewer cards per row (≈2 on desktop) -->
+        <f:GridContainerSettings rowSize="10rem" columnSize="32rem" gap="1rem"/>
+      </f:layout>
+
+      <f:items>
+        <VBox class="sapUiMediumPadding sapUiSmallMarginBottom sapUiShadowLevel1" width="100%">
+
+          <HBox justifyContent="SpaceBetween" alignItems="Start">
+            <VBox>
+              <Title text="{rec>name}" level="H3"/>
+              <Text text="{rec>category}"/>
+            </VBox>
+
+            <ObjectStatus
+              text="{rec>risk}"
+              icon="sap-icon://alert"
+              state="{path:'rec>risk', formatter: '.fmtRiskState'}"/>
+          </HBox>
+
+          <Toolbar design="Transparent" height="0.5rem"/>
+
+          <l:Grid defaultSpan="L6 M6 S6" vSpacing="0.5" hSpacing="1">
+
+            <VBox>
+              <Text text="Current Stock:"/>
+              <ObjectNumber number="{rec>currentStock}"/>
+            </VBox>
+
+            <VBox>
+              <Text text="Forecast 30 days:"/>
+              <ObjectNumber number="{rec>forecast30}"/>
+            </VBox>
+
+            <VBox>
+              <Text text="Delta:"/>
+              <ObjectNumber
+                number="{rec>delta}"
+                state="{path:'rec>delta', formatter: '.fmtDeltaState'}"/>
+            </VBox>
+
+            <VBox>
+              <Text text="Should Restock:"/>
+              <ObjectStatus
+                text="{rec>shouldRestock}"
+                state="{path:'rec>shouldRestock', formatter: '.fmtRestockState'}"/>
+            </VBox>
+
+          </l:Grid>
+
+          <VBox
+            class="sapUiSmallMarginTop"
+            height="2.5rem"
+            justifyContent="Center"
+          >
+            <MessageStrip
+            class="sapUiSmallMarginTop"
+            type="Information"
+            showIcon="true"
+            visible="{rec>recommendationVisible}"
+            text="{rec>recommendationText}"/>
+          </VBox>
+
+        </VBox>
+      </f:items>
+
+    </f:GridContainer>
+
+  </VBox>
+</mvc:View>

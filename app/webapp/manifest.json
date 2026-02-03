@@ -1,0 +1,40 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "ui5.scp",
+    "type": "application",
+    "dataSources": {
+      "predService": {
+        "uri": "/odata/v4/prediction/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "ui5.scp.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {}
+      }
+    },
+    "models": {
+      "": {
+        "type": "sap.ui.model.odata.v4.ODataModel",
+        "dataSource": "predService",
+        "settings": {
+          "synchronizationMode": "None"
+        }
+      }
+    }
+  }
+}

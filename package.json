@@ -1,0 +1,29 @@
+{
+  "name": "student-practice-2025-unibuc",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "axios": "^1.13.2",
+    "express": "^4",
+    "form-data": "^4.0.5",
+    "papaparse": "^5.5.3"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/student-practice-2025-unibuc.sqlite"
+        }
+      }
+    }
+  }
+}
